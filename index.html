@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คู่มือธุรกิจอสังหาริมทรัพย์ในไทยสำหรับชาวต่างชาติbyburd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: The SPA uses a tabbed dashboard structure with five sections: Market Overview, SWOT Analysis, Process & Timeline, Legal & Costs, and Action Plan. This non-linear design was chosen to allow users with different goals (e.g., investors, lawyers, builders) to quickly access the information most relevant to them, breaking down a complex business plan into digestible, interactive modules. The flow encourages exploration by presenting high-level summaries first, with details available on-click, which enhances user engagement and prevents information overload. -->
+    <!-- Visualization & Content Choices: 
+    - Market Overview: Goal: Inform. Method: Donut chart for expat nationalities, stat cards for key metrics. Interaction: Hover tooltips. Justification: Provides a quick, visual snapshot of market potential. Library: Chart.js.
+    - SWOT Analysis: Goal: Organize. Method: Interactive 4-quadrant grid. Interaction: Click to reveal details for each category. Justification: Modernizes a standard business tool, reducing clutter. Method: HTML/CSS/JS.
+    - Process & Timeline: Goal: Show change/process. Method: Horizontal timeline diagram. Interaction: Click on phases to view detailed tasks and durations. Justification: Intuitively visualizes the project's lifecycle. Method: HTML/CSS/JS.
+    - Legal & Costs: Goal: Compare/Inform. Method: Accordion for legal options, bar chart for cost breakdown. Interaction: Click to expand legal details, hover for cost data. Justification: Separates complex legal paths and clearly visualizes financial components. Library: Chart.js.
+    - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Sarabun', 'Noto Sans SC', sans-serif;
+            background-color: #FDFBF5; 
+            color: #3D405B;
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-btn.active {
+            border-bottom-color: #C08497;
+            color: #C08497;
+            font-weight: 600;
+        }
+        .lang-btn {
+            transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            background-color: #3D405B;
+            color: #FDFBF5;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2rem;
+            border-left: 2px solid #D1D5DB;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -0.5rem;
+            top: 0;
+            height: 1rem;
+            width: 1rem;
+            background-color: #FDFBF5;
+            border: 2px solid #C08497;
+            border-radius: 50%;
+        }
+        .timeline-item.active .timeline-dot {
+            background-color: #C08497;
+        }
+        .swot-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .swot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .accordion-header {
+            cursor: pointer;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; 
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <header class="text-center mb-10 relative">
+            <div class="absolute top-0 right-0 flex space-x-1 border rounded-full p-1 bg-gray-200">
+                <button class="lang-btn text-xs font-semibold rounded-full px-3 py-1" data-lang="th">TH</button>
+                <button class="lang-btn text-xs font-semibold rounded-full px-3 py-1" data-lang="en">EN</button>
+                <button class="lang-btn text-xs font-semibold rounded-full px-3 py-1" data-lang="zh">CN</button>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-[#3D405B] mb-2 pt-12" data-translate-key="main_title"></h1>
+            <p class="text-lg text-gray-600" data-translate-key="main_subtitle"></p>
+        </header>
+
+        <nav class="flex justify-center border-b border-gray-200 mb-8 flex-wrap">
+            <button class="nav-btn p-4 text-sm md:text-base" data-target="market" data-translate-key="nav_market"></button>
+            <button class="nav-btn p-4 text-sm md:text-base" data-target="swot" data-translate-key="nav_swot"></button>
+            <button class="nav-btn p-4 text-sm md:text-base" data-target="process" data-translate-key="nav_process"></button>
+            <button class="nav-btn p-4 text-sm md:text-base" data-target="legal" data-translate-key="nav_legal"></button>
+            <button class="nav-btn p-4 text-sm md:text-base" data-target="action" data-translate-key="nav_action"></button>
+        </nav>
+
+        <main>
+            <section id="market" class="content-section">
+                <div class="text-center mb-12">
+                     <h2 class="text-2xl font-bold mb-2 text-[#C08497]" data-translate-key="market_title"></h2>
+                     <p class="max-w-3xl mx-auto text-gray-600" data-translate-key="market_intro"></p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center border-t-4 border-[#81B29A]">
+                        <h3 class="text-lg font-semibold text-gray-700" data-translate-key="stat_card_1_title"></h3>
+                        <p class="text-3xl font-bold text-[#3D405B] mt-2">15,000+</p>
+                        <p class="text-gray-500 text-sm mt-1" data-translate-key="stat_card_1_subtitle"></p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center border-t-4 border-[#F2CC8F]">
+                        <h3 class="text-lg font-semibold text-gray-700" data-translate-key="stat_card_2_title"></h3>
+                        <p class="text-3xl font-bold text-[#3D405B] mt-2">4-6%</p>
+                        <p class="text-gray-500 text-sm mt-1" data-translate-key="stat_card_2_subtitle"></p>
+                    </div>
+                     <div class="bg-white p-6 rounded-lg shadow-lg text-center border-t-4 border-[#E07A5F]">
+                        <h3 class="text-lg font-semibold text-gray-700" data-translate-key="stat_card_3_title"></h3>
+                        <p class="text-3xl font-bold text-[#3D405B] mt-2">~40 M</p>
+                        <p class="text-gray-500 text-sm mt-1" data-translate-key="stat_card_3_subtitle"></p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg text-center border-t-4 border-[#C08497]">
+                        <h3 class="text-lg font-semibold text-gray-700" data-translate-key="stat_card_4_title"></h3>
+                        <p class="text-3xl font-bold text-[#3D405B] mt-2">~5%</p>
+                        <p class="text-gray-500 text-sm mt-1" data-translate-key="stat_card_4_subtitle"></p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-center mb-4" data-translate-key="market_chart_area_title"></h3>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                             <p class="text-gray-600 leading-relaxed" data-translate-key="market_chart_area_text"></p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="nationalityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="swot" class="content-section">
+                <div class="text-center mb-12">
+                     <h2 class="text-2xl font-bold mb-2 text-[#C08497]" data-translate-key="swot_title"></h2>
+                     <p class="max-w-3xl mx-auto text-gray-600" data-translate-key="swot_intro"></p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="swot-card bg-[#81B29A] text-white p-6 rounded-lg shadow-lg" data-swot="strengths">
+                        <h3 class="text-2xl font-bold" data-translate-key="swot_card_s"></h3>
+                    </div>
+                    <div class="swot-card bg-[#F2CC8F] text-gray-800 p-6 rounded-lg shadow-lg" data-swot="weaknesses">
+                        <h3 class="text-2xl font-bold" data-translate-key="swot_card_w"></h3>
+                    </div>
+                    <div class="swot-card bg-[#E07A5F] text-white p-6 rounded-lg shadow-lg" data-swot="opportunities">
+                        <h3 class="text-2xl font-bold" data-translate-key="swot_card_o"></h3>
+                    </div>
+                    <div class="swot-card bg-[#3D405B] text-white p-6 rounded-lg shadow-lg" data-swot="threats">
+                         <h3 class="text-2xl font-bold" data-translate-key="swot_card_t"></h3>
+                    </div>
+                </div>
+                <div id="swot-details" class="mt-8 bg-white p-6 rounded-lg shadow-lg min-h-[200px]">
+                     <p class="text-center text-gray-500" data-translate-key="swot_placeholder"></p>
+                </div>
+            </section>
+            
+            <section id="process" class="content-section">
+                <div class="text-center mb-12">
+                     <h2 class="text-2xl font-bold mb-2 text-[#C08497]" data-translate-key="process_title"></h2>
+                     <p class="max-w-3xl mx-auto text-gray-600" data-translate-key="process_intro"></p>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/3">
+                        <div id="timeline-nav">
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 bg-white p-6 rounded-lg shadow-lg">
+                        <div id="timeline-details">
+                            <p class="text-center text-gray-500" data-translate-key="process_placeholder"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="legal" class="content-section">
+                <div class="text-center mb-12">
+                     <h2 class="text-2xl font-bold mb-2 text-[#C08497]" data-translate-key="legal_title"></h2>
+                     <p class="max-w-3xl mx-auto text-gray-600" data-translate-key="legal_intro"></p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold mb-4" data-translate-key="legal_options_title"></h3>
+                        <div id="legal-accordion">
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                         <h3 class="text-xl font-bold text-center mb-4" data-translate-key="legal_cost_chart_title"></h3>
+                         <div class="chart-container">
+                            <canvas id="costChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="action" class="content-section">
+                <div class="text-center mb-12">
+                     <h2 class="text-2xl font-bold mb-2 text-[#C08497]" data-translate-key="action_title"></h2>
+                     <p class="max-w-3xl mx-auto text-gray-600" data-translate-key="action_intro"></p>
+                </div>
+                <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 mt-1">&#10003;</span>
+                            <div>
+                                <h4 class="font-semibold" data-translate-key="action_item_1_title"></h4>
+                                <p class="text-gray-600 text-sm" data-translate-key="action_item_1_desc"></p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">&#10003;</span>
+                            <div>
+                                <h4 class="font-semibold" data-translate-key="action_item_2_title"></h4>
+                                <p class="text-gray-600 text-sm" data-translate-key="action_item_2_desc"></p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">&#10003;</span>
+                            <div>
+                                <h4 class="font-semibold" data-translate-key="action_item_3_title"></h4>
+                                <p class="text-gray-600 text-sm" data-translate-key="action_item_3_desc"></p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">&#10003;</span>
+                            <div>
+                                <h4 class="font-semibold" data-translate-key="action_item_4_title"></h4>
+                                <p class="text-gray-600 text-sm" data-translate-key="action_item_4_desc"></p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">&#10003;</span>
+                            <div>
+                                <h4 class="font-semibold" data-translate-key="action_item_5_title"></h4>
+                                <p class="text-gray-600 text-sm" data-translate-key="action_item_5_desc"></p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">&#10003;</span>
+                            <div>
+                                <h4 class="font-semibold" data-translate-key="action_item_6_title"></h4>
+                                <p class="text-gray-600 text-sm" data-translate-key="action_item_6_desc"></p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <span class="text-green-500 mr-3 mt-1">&#10003;</span>
+                            <div>
+                                <h4 class="font-semibold" data-translate-key="action_item_7_title"></h4>
+                                <p class="text-gray-600 text-sm" data-translate-key="action_item_7_desc"></p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const translations = {
+                en: {
+                    main_title: "Guide to Real Estate Business for Foreigners in Thailand",
+                    main_subtitle: "A detailed analysis of opportunities, challenges, and operational steps.",
+                    nav_market: "Market Overview",
+                    nav_swot: "SWOT Analysis",
+                    nav_process: "Process & Timeline",
+                    nav_legal: "Legal & Costs",
+                    nav_action: "Action Plan",
+                    market_title: "Real Estate Market Overview",
+                    market_intro: "This section provides an overview of Thailand's real estate market for foreigners, focusing on key drivers, opportunities, and significant challenges. Explore interesting statistics through interactive cards and charts to understand the market's potential.",
+                    stat_card_1_title: "Foreigners in Thailand (LTR Visa)",
+                    stat_card_1_subtitle: "Applicants (2024 data)",
+                    stat_card_2_title: "Average Rental Yield",
+                    stat_card_2_subtitle: "Per year in prime locations",
+                    stat_card_3_title: "Tourist Market",
+                    stat_card_3_subtitle: "Target for 2025",
+                    stat_card_4_title: "Condominium Market Growth",
+                    stat_card_4_subtitle: "CAGR (forecast)",
+                    market_chart_area_title: "Target Market Proportions & Opportunities",
+                    market_chart_area_text: "The real estate market for foreigners in Thailand is highly diverse. Key customer groups include investors seeking rental returns, retirees looking for a second home, and Digital Nomads wanting fully-equipped accommodations. The most popular locations remain Bangkok, Phuket, Chiang Mai, and other coastal tourist cities. Understanding the needs of each target group is key to developing successful projects.",
+                    nationality_chart_title: "Approx. Foreign Customer Nationality Proportions",
+                    nationality_chart_label: "Foreign Customer Proportions",
+                    nationality_chart_labels: ['China', 'Russia', 'Europe (Other)', 'USA', 'Singapore/HK', 'Other'],
+                    swot_title: "SWOT Analysis",
+                    swot_intro: "Analyzing Strengths, Weaknesses, Opportunities, and Threats (SWOT) is a crucial tool for strategic planning. Click on each category below to see in-depth details, which will help you assess the situation and prepare for your real estate business comprehensively.",
+                    swot_card_s: "S - Strengths",
+                    swot_card_w: "W - Weaknesses",
+                    swot_card_o: "O - Opportunities",
+                    swot_card_t: "T - Threats",
+                    swot_placeholder: "Click on a SWOT category to see details.",
+                    process_title: "Project Development Process & Timeline",
+                    process_intro: "This section illustrates the entire project process from start to finish, from design and permitting to construction and handover. Click on each phase in the timeline to view details of activities, estimated durations, and key considerations at each stage.",
+                    process_placeholder: "Select a phase from the timeline on the left to see details.",
+                    legal_title: "Legal Framework & Cost Structure",
+                    legal_intro: "Understanding the legal framework and cost structure is essential. In this section, we summarize the property ownership options for foreigners and break down the total project cost components, so you can plan your finances and operate legally.",
+                    legal_options_title: "Property Ownership Options",
+                    legal_cost_chart_title: "Approximate Cost Structure",
+                    cost_chart_label: "Cost Breakdown (%)",
+                    cost_chart_labels: ['Land', 'Construction', 'Design', 'Fees/Legal', 'Marketing', 'Contingency'],
+                    action_title: "Action Plan",
+                    action_intro: "Here is a summary of key steps in a checklist format to start your real estate business in Thailand. Use this plan as a guide to track your progress and ensure you have covered all necessary aspects, from initial planning to marketing.",
+                    action_item_1_title: "1. Market Research & Target Audience",
+                    action_item_1_desc: "Analyze location, property type (condo, villa), and customer segment (investor, retiree, Digital Nomad).",
+                    action_item_2_title: "2. Business & Financial Plan",
+                    action_item_2_desc: "Estimate costs, cash flow, and secure funding sources.",
+                    action_item_3_title: "3. Consult Experts",
+                    action_item_3_desc: "Real estate lawyer, tax advisor, and architect.",
+                    action_item_4_title: "4. Legal Procedures",
+                    action_item_4_desc: "Set up a company (if necessary), verify land titles, and execute relevant contracts.",
+                    action_item_5_title: "5. Design & Permitting Process",
+                    action_item_5_desc: "Work with an architect to develop plans and apply for construction permits.",
+                    action_item_6_title: "6. Select Contractor & Start Construction",
+                    action_item_6_desc: "Check their portfolio and have a solid contract. Closely monitor construction quality.",
+                    action_item_7_title: "7. Marketing & Sales Plan",
+                    action_item_7_desc: "Build a brand, conduct online marketing, and network with agencies."
+                },
+                th: {
+                    main_title: "คู่มือธุรกิจอสังหาริมทรัพย์สำหรับชาวต่างชาติในประเทศไทย",
+                    main_subtitle: "วิเคราะห์โอกาส ความท้าทาย และขั้นตอนการดำเนินงานอย่างละเอียด",
+                    nav_market: "ภาพรวมตลาด",
+                    nav_swot: "SWOT Analysis",
+                    nav_process: "กระบวนการและไทม์ไลน์",
+                    nav_legal: "ข้อกฎหมายและค่าใช้จ่าย",
+                    nav_action: "แผนการดำเนินงาน",
+                    market_title: "ภาพรวมตลาดอสังหาริมทรัพย์",
+                    market_intro: "ส่วนนี้จะให้ภาพรวมของตลาดอสังหาริมทรัพย์ในประเทศไทยสำหรับชาวต่างชาติ โดยเน้นที่ปัจจัยขับเคลื่อนหลัก โอกาส และความท้าทายที่สำคัญ คุณสามารถสำรวจข้อมูลสถิติที่น่าสนใจผ่านการ์ดข้อมูลและแผนภูมิเชิงโต้ตอบ เพื่อทำความเข้าใจศักยภาพของตลาด",
+                    stat_card_1_title: "ชาวต่างชาติในไทย (LTR Visa)",
+                    stat_card_1_subtitle: "ผู้สมัคร (ข้อมูลปี 2024)",
+                    stat_card_2_title: "ผลตอบแทนค่าเช่าเฉลี่ย",
+                    stat_card_2_subtitle: "ต่อปี ในทำเลศักยภาพ",
+                    stat_card_3_title: "ตลาดนักท่องเที่ยว",
+                    stat_card_3_subtitle: "เป้าหมายปี 2025",
+                    stat_card_4_title: "การเติบโตของตลาด Condominium",
+                    stat_card_4_subtitle: "CAGR (คาดการณ์)",
+                    market_chart_area_title: "สัดส่วนและโอกาสของตลาดเป้าหมาย",
+                    market_chart_area_text: "ตลาดอสังหาริมทรัพย์สำหรับชาวต่างชาติในไทยมีความหลากหลายสูง กลุ่มลูกค้าหลักประกอบด้วยนักลงทุนที่ต้องการผลตอบแทนจากการเช่า, กลุ่มผู้เกษียณอายุที่มองหาบ้านหลังที่สอง, และกลุ่ม Digital Nomads ที่ต้องการที่พักพร้อมสิ่งอำนวยความสะดวกครบครัน ทำเลที่ได้รับความนิยมสูงสุดยังคงเป็นกรุงเทพฯ, ภูเก็ต, เชียงใหม่, และเมืองท่องเที่ยวชายทะเลอื่น ๆ การเข้าใจความต้องการของแต่ละกลุ่มเป้าหมายเป็นกุญแจสำคัญในการพัฒนาโครงการที่ประสบความสำเร็จ",
+                    nationality_chart_title: "สัดส่วนลูกค้าชาวต่างชาติตามสัญชาติ (โดยประมาณ)",
+                    nationality_chart_label: "สัดส่วนลูกค้าชาวต่างชาติ",
+                    nationality_chart_labels: ['จีน', 'รัสเซีย', 'ยุโรป (อื่นๆ)', 'สหรัฐอเมริกา', 'สิงคโปร์/ฮ่องกง', 'อื่นๆ'],
+                    swot_title: "SWOT Analysis",
+                    swot_intro: "การวิเคราะห์จุดแข็ง, จุดอ่อน, โอกาส, และอุปสรรค (SWOT) เป็นเครื่องมือสำคัญในการวางแผนกลยุทธ์ คลิกที่แต่ละหัวข้อด้านล่างเพื่อดูรายละเอียดเชิงลึก ซึ่งจะช่วยให้คุณประเมินสถานการณ์และเตรียมความพร้อมสำหรับธุรกิจอสังหาริมทรัพย์ได้อย่างรอบด้าน",
+                    swot_card_s: "S - จุดแข็ง (Strengths)",
+                    swot_card_w: "W - จุดอ่อน (Weaknesses)",
+                    swot_card_o: "O - โอกาส (Opportunities)",
+                    swot_card_t: "T - อุปสรรค (Threats)",
+                    swot_placeholder: "คลิกที่หัวข้อ SWOT เพื่อดูรายละเอียด",
+                    process_title: "กระบวนการและไทม์ไลน์การพัฒนาโครงการ",
+                    process_intro: "ส่วนนี้แสดงแผนภาพกระบวนการทั้งหมดตั้งแต่เริ่มต้นจนสิ้นสุดโครงการ ตั้งแต่การออกแบบ, การขออนุญาต, จนถึงการก่อสร้างและการส่งมอบ คลิกที่แต่ละเฟสบนไทม์ไลน์เพื่อดูรายละเอียดของกิจกรรม, ระยะเวลาโดยประมาณ, และประเด็นสำคัญที่ต้องพิจารณาในแต่ละขั้นตอน",
+                    process_placeholder: "เลือกเฟสจากไทม์ไลน์ด้านซ้ายเพื่อดูรายละเอียด",
+                    legal_title: "ข้อกฎหมายและโครงสร้างค่าใช้จ่าย",
+                    legal_intro: "ความเข้าใจในข้อกฎหมายและโครงสร้างค่าใช้จ่ายเป็นสิ่งจำเป็นอย่างยิ่ง ในส่วนนี้ เราได้สรุปทางเลือกในการถือครองอสังหาริมทรัพย์สำหรับชาวต่างชาติ และแจกแจงส่วนประกอบของค่าใช้จ่ายทั้งหมดในโครงการ เพื่อให้คุณสามารถวางแผนทางการเงินและดำเนินการได้อย่างถูกต้องตามกฎหมาย",
+                    legal_options_title: "ทางเลือกในการถือครองอสังหาริมทรัพย์",
+                    legal_cost_chart_title: "โครงสร้างค่าใช้จ่ายโดยประมาณ",
+                    cost_chart_label: "สัดส่วนค่าใช้จ่าย (%)",
+                    cost_chart_labels: ['ที่ดิน', 'ก่อสร้าง', 'ออกแบบ', 'ค่าธรรมเนียม/กฎหมาย', 'การตลาด', 'สำรอง'],
+                    action_title: "แผนการดำเนินงาน (Action Plan)",
+                    action_intro: "นี่คือสรุปขั้นตอนสำคัญในรูปแบบ Checklist เพื่อเริ่มต้นธุรกิจอสังหาริมทรัพย์ของคุณในประเทศไทย ใช้แผนนี้เป็นแนวทางในการติดตามความคืบหน้าและตรวจสอบให้แน่ใจว่าคุณได้ดำเนินการครอบคลุมทุกประเด็นที่จำเป็น ตั้งแต่การวางแผนเริ่มต้นไปจนถึงการทำการตลาด",
+                    action_item_1_title: "1. วิจัยตลาดและกำหนดกลุ่มเป้าหมาย",
+                    action_item_1_desc: "วิเคราะห์ทำเล, ประเภทอสังหาฯ (คอนโด, วิลล่า), และกลุ่มลูกค้า (นักลงทุน, ผู้เกษียณ, Digital Nomad)",
+                    action_item_2_title: "2. จัดทำแผนธุรกิจและแผนการเงิน",
+                    action_item_2_desc: "ประมาณการต้นทุน, กระแสเงินสด, และหาแหล่งเงินทุน",
+                    action_item_3_title: "3. ปรึกษาผู้เชี่ยวชาญ",
+                    action_item_3_desc: "ทนายความด้านอสังหาฯ, ที่ปรึกษาด้านภาษี, และสถาปนิก",
+                    action_item_4_title: "4. ดำเนินการด้านกฎหมาย",
+                    action_item_4_desc: "จัดตั้งบริษัท (ถ้าจำเป็น), ตรวจสอบเอกสารสิทธิ์ที่ดิน, และทำสัญญาที่เกี่ยวข้อง",
+                    action_item_5_title: "5. เริ่มกระบวนการออกแบบและขออนุญาต",
+                    action_item_5_desc: "ทำงานร่วมกับสถาปนิกเพื่อพัฒนาแบบและยื่นขออนุญาตก่อสร้าง",
+                    action_item_6_title: "6. คัดเลือกผู้รับเหมาและเริ่มก่อสร้าง",
+                    action_item_6_desc: "ตรวจสอบผลงานและทำสัญญาที่รัดกุม ควบคุมคุณภาพการก่อสร้างอย่างใกล้ชิด",
+                    action_item_7_title: "7. วางแผนการตลาดและการขาย",
+                    action_item_7_desc: "สร้างแบรนด์, ทำการตลาดออนไลน์, และสร้างเครือข่ายกับเอเจนซี่"
+                },
+                zh: {
+                    main_title: "泰国外国人房地产业务指南",
+                    main_subtitle: "详细分析机遇、挑战和操作步骤",
+                    nav_market: "市场概览",
+                    nav_swot: "SWOT 分析",
+                    nav_process: "流程与时间表",
+                    nav_legal: "法律与成本",
+                    nav_action: "行动计划",
+                    market_title: "房地产市场概览",
+                    market_intro: "本部分概述了泰国针对外国人的房地产市场，重点关注主要驱动因素、机遇和重大挑战。通过交互式卡片和图表探索有趣的统计数据，了解市场潜力。",
+                    stat_card_1_title: "在泰外国人 (LTR 签证)",
+                    stat_card_1_subtitle: "申请人 (2024年数据)",
+                    stat_card_2_title: "平均租金收益率",
+                    stat_card_2_subtitle: "每年黄金地段",
+                    stat_card_3_title: "旅游市场",
+                    stat_card_3_subtitle: "2025年目标",
+                    stat_card_4_title: "公寓市场增长",
+                    stat_card_4_subtitle: "复合年增长率 (预测)",
+                    market_chart_area_title: "目标市场比例与机遇",
+                    market_chart_area_text: "泰国的外国人房地产市场高度多样化。主要客户群体包括寻求租金回报的投资者、寻找第二故乡的退休人员以及需要设施齐全住所的数字游民。最受欢迎的地点仍然是曼谷、普吉岛、清迈和其他沿海旅游城市。了解每个目标群体的需求是开发成功项目的关键。",
+                    nationality_chart_title: "外国客户国籍比例 (估算)",
+                    nationality_chart_label: "外国客户比例",
+                    nationality_chart_labels: ['中国', '俄罗斯', '欧洲(其他)', '美国', '新加坡/香港', '其他'],
+                    swot_title: "SWOT 分析",
+                    swot_intro: "分析优势、劣势、机会和威胁 (SWOT) 是战略规划的重要工具。点击下面的每个类别以查看深入的细节，这将帮助您全面评估情况并为您的房地产业务做好准备。",
+                    swot_card_s: "S - 优势 (Strengths)",
+                    swot_card_w: "W - 劣势 (Weaknesses)",
+                    swot_card_o: "O - 机会 (Opportunities)",
+                    swot_card_t: "T - 威胁 (Threats)",
+                    swot_placeholder: "点击SWOT类别查看详情。",
+                    process_title: "项目开发流程与时间表",
+                    process_intro: "本部分展示了从开始到结束的整个项目流程，从设计、审批到施工和交付。点击时间线上的每个阶段，查看活动详情、预计持续时间以及每个阶段的关键考虑因素。",
+                    process_placeholder: "从左侧的时间线中选择一个阶段以查看详细信息。",
+                    legal_title: "法律框架与成本结构",
+                    legal_intro: "了解法律框架和成本结构至关重要。在本部分中，我们总结了外国人拥有房产的选项，并分解了总项目成本的组成部分，以便您可以规划财务并合法经营。",
+                    legal_options_title: "房产所有权选项",
+                    legal_cost_chart_title: "概算成本结构",
+                    cost_chart_label: "成本明细 (%)",
+                    cost_chart_labels: ['土地', '建筑', '设计', '费用/法律', '营销', '备用金'],
+                    action_title: "行动计划",
+                    action_intro: "这是以清单格式总结的关键步骤，以帮助您在泰国开展房地产业务。使用此计划作为指导来跟踪您的进度，并确保您已涵盖从初步规划到市场营销的所有必要方面。",
+                    action_item_1_title: "1. 市场研究与目标受众",
+                    action_item_1_desc: "分析地点、房产类型（公寓、别墅）和客户群体（投资者、退休人员、数字游民）。",
+                    action_item_2_title: "2. 商业与财务计划",
+                    action_item_2_desc: "估算成本、现金流并确保资金来源。",
+                    action_item_3_title: "3. 咨询专家",
+                    action_item_3_desc: "房地产律师、税务顾问和建筑师。",
+                    action_item_4_title: "4. 法律程序",
+                    action_item_4_desc: "设立公司（如果需要），核实土地所有权文件，并签订相关合同。",
+                    action_item_5_title: "5. 设计与审批流程",
+                    action_item_5_desc: "与建筑师合作制定计划并申请建筑许可。",
+                    action_item_6_title: "6. 选择承包商并开始施工",
+                    action_item_6_desc: "检查他们的作品集并签订可靠的合同。密切监控施工质量。",
+                    action_item_7_title: "7. 营销与销售计划",
+                    action_item_7_desc: "建立品牌，进行在线营销，并与代理机构建立联系。"
+                }
+            };
+            
+            const swotData = {
+                en: {
+                    strengths: { title: 'S - Strengths', color: '#81B29A', points: ['<strong>Attractive Location:</strong> World-class tourist destination, attracting foreigners', '<strong>Reasonable Cost of Living:</strong> Compared to many Western countries', '<strong>Culture and Hospitality:</strong> Friendly and unique', '<strong>Labor and Materials:</strong> Competitive construction costs', '<strong>Government Policies:</strong> Long-Term Resident (LTR) visa promotes residency'] },
+                    weaknesses: { title: 'W - Weaknesses', color: '#F2CC8F', points: ['<strong>Legal Restrictions:</strong> Foreigners cannot own land directly', '<strong>Political Uncertainty:</strong> May affect long-term policies', '<strong>Language and Communication Barriers:</strong> Complexity in dealing with government agencies', '<strong>Baht Currency Fluctuation:</strong> Affects investment decisions', '<strong>Infrastructure:</strong> Still needs development in some areas'] },
+                    opportunities: { title: 'O - Opportunities', color: '#E07A5F', points: ['<strong>Growth of Digital Nomads:</strong> Demand for accommodation with workspaces', '<strong>Aging Society:</strong> Market for retirement homes', '<strong>Wellness Trend:</strong> Projects focusing on health and well-being', '<strong>Tourism Sector Recovery:</strong> Increased demand for vacation homes', '<strong>Infrastructure Investment:</strong> High-speed trains, airport expansions'] },
+                    threats: { title: 'T - Threats', color: '#3D405B', points: ['<strong>Global Economic Recession:</strong> May reduce foreigners\' purchasing power', '<strong>Competition from Neighboring Countries:</strong> Vietnam, Malaysia have policies to attract investors', '<strong>Changes in Legislation:</strong> Risk of unexpected policy changes', '<strong>Natural Disasters:</strong> Risks in some areas, e.g., flooding', '<strong>Rising Construction Material Costs:</strong> Due to inflation and import issues'] }
+                },
+                th: {
+                    strengths: { title: 'S - จุดแข็ง', color: '#81B29A', points: ['<strong>ทำเลที่ตั้งน่าสนใจ:</strong> แหล่งท่องเที่ยวระดับโลก ดึงดูدชาวต่างชาติ', '<strong>ค่าครองชีพสมเหตุสมผล:</strong> เทียบกับหลายประเทศในตะวันตก', '<strong>วัฒนธรรมและอัธยาศัย:</strong> เป็นมิตรและมีเอกลักษณ์', '<strong>แรงงานและวัสดุ:</strong> ต้นทุนการก่อสร้างสามารถแข่งขันได้', '<strong>นโยบายภาครัฐ:</strong> วีซ่าระยะยาว (LTR) ส่งเสริมการอยู่อาศัย'] },
+                    weaknesses: { title: 'W - จุดอ่อน', color: '#F2CC8F', points: ['<strong>ข้อจำกัดทางกฎหมาย:</strong> ชาวต่างชาติไม่สามารถถือครองที่ดินได้โดยตรง', '<strong>ความไม่แน่นอนทางการเมือง:</strong> อาจส่งผลกระทบต่อนโยบายในระยะยาว', '<strong>อุปสรรคด้านภาษาและการสื่อสาร:</strong> ความซับซ้อนในการติดต่อราชการ', '<strong>ความผันผวนของค่าเงินบาท:</strong> มีผลต่อการตัดสินใจลงทุน', '<strong>โครงสร้างพื้นฐาน:</strong> ในบางพื้นที่ยังต้องการการพัฒนา'] },
+                    opportunities: { title: 'O - โอกาส', color: '#E07A5F', points: ['<strong>การเติบโตของกลุ่ม Digital Nomad:</strong> ความต้องการที่พักพร้อมพื้นที่ทำงาน', '<strong>สังคมผู้สูงวัย (Aging Society):</strong> ตลาดบ้านพักสำหรับผู้เกษียณอายุ', '<strong>เทรนด์สุขภาพ (Wellness):</strong> โครงการที่เน้นสุขภาพและความเป็นอยู่ที่ดี', '<strong>การฟื้นตัวของภาคการท่องเที่ยว:</strong> เพิ่มความต้องการบ้านพักตากอากาศ', '<strong>การลงทุนในโครงสร้างพื้นฐาน:</strong> รถไฟความเร็วสูง, การขยายสนามบิน'] },
+                    threats: { title: 'T - อุปสรรค', color: '#3D405B', points: ['<strong>ภาวะเศรษฐกิจโลกถดถอย:</strong> อาจลดกำลังซื้อของชาวต่างชาติ', '<strong>การแข่งขันจากประเทศเพื่อนบ้าน:</strong> เวียดนาม, มาเลเซีย มีนโยบายดึงดูดนักลงทุน', '<strong>การเปลี่ยนแปลงกฎหมาย:</strong> ความเสี่ยงด้านนโยบายที่ไม่คาดคิด', '<strong>ภัยธรรมชาติ:</strong> ความเสี่ยงในบางพื้นที่ เช่น น้ำท่วม', '<strong>ต้นทุนวัสดุก่อสร้างสูงขึ้น:</strong> จากภาวะเงินเฟ้อและปัญหานำเข้า'] }
+                },
+                zh: {
+                    strengths: { title: 'S - 优势', color: '#81B29A', points: ['<strong>地理位置优越:</strong> 世界级旅游胜地，吸引外国人', '<strong>生活成本合理:</strong> 与许多西方国家相比', '<strong>文化与好客:</strong> 友好而独特', '<strong>劳动力和材料:</strong> 建筑成本具有竞争力', '<strong>政府政策:</strong> 长期居民(LTR)签证促进居住'] },
+                    weaknesses: { title: 'W - 劣势', color: '#F2CC8F', points: ['<strong>法律限制:</strong> 外国人不能直接拥有土地', '<strong>政治不确定性:</strong> 可能影响长期政策', '<strong>语言和沟通障碍:</strong> 与政府机构打交道的复杂性', '<strong>泰铢汇率波动:</strong> 影响投资决策', '<strong>基础设施:</strong> 某些地区仍需发展'] },
+                    opportunities: { title: 'O - 机会', color: '#E07A5F', points: ['<strong>数字游民的增长:</strong> 对带工作区的住宿需求', '<strong>老龄化社会:</strong> 退休住宅市场', '<strong>健康趋势:</strong> 专注于健康和福祉的项目', '<strong>旅游业复苏:</strong> 对度假屋的需求增加', '<strong>基础设施投资:</strong> 高速列车、机场扩建'] },
+                    threats: { title: 'T - 威胁', color: '#3D405B', points: ['<strong>全球经济衰退:</strong> 可能降低外国人的购买力', '<strong>来自邻国的竞争:</strong> 越南、马来西亚有吸引投资者的政策', '<strong>立法变化:</strong> 意想不到的政策变化风险', '<strong>自然灾害:</strong> 某些地区的风险，如洪水', '<strong>建筑材料成本上涨:</strong> 由于通货膨胀和进口问题'] }
+                }
+            };
+            
+            const timelineData = {
+                en: [
+                    { id: 'phase1', title: 'Phase 1: Design & Permitting', duration: '3-6 Months', details: ['<strong>Land Selection:</strong> Verify potential and title deeds', '<strong>Design:</strong> Work with architects and engineers (drafting, construction plans)', '<strong>Environmental Impact Assessment (EIA):</strong> For large-scale projects', '<strong>Construction Permit Application:</strong> Prepare documents and submit to local authorities'] },
+                    { id: 'phase2', title: 'Phase 2: Construction', duration: '12-24 Months', details: ['<strong>Site Preparation:</strong> Land clearing, layout planning', '<strong>Structural Work:</strong> Foundations, columns, beams, floors', '<strong>Architectural Work:</strong> Walls, roofing, installation of doors and windows', '<strong>MEP Systems:</strong> Electrical, plumbing, sanitation, air conditioning', '<strong>Interior & Exterior Finishing:</strong> Flooring, painting, furniture installation', '<strong>Landscaping:</strong> Gardens, swimming pools, fences'] },
+                    { id: 'phase3', title: 'Phase 3: Handover & Title Transfer', duration: '1-3 Months', details: ['<strong>Quality Control (QC):</strong> Address defects and finishing touches', '<strong>Certificate of Construction (Or.6):</strong> From local authorities', '<strong>House Registration & Meter Installation:</strong> Water, electricity', '<strong>Inspection & Handover:</strong> To the client', '<strong>Title Deed Transfer:</strong> At the Land Department'] }
+                ],
+                th: [
+                    { id: 'phase1', title: 'Phase 1: ออกแบบและขออนุญาต', duration: '3-6 เดือน', details: ['<strong>การคัดเลือกที่ดิน:</strong> ตรวจสอบศักยภาพและเอกสารสิทธิ์', '<strong>การออกแบบ:</strong> ทำงานร่วมกับสถาปนิกและวิศวกร (แบบร่าง, แบบก่อสร้าง)', '<strong>การประเมินผลกระทบสิ่งแวดล้อม (EIA):</strong> สำหรับโครงการขนาดใหญ่', '<strong>การยื่นขออนุญาตก่อสร้าง:</strong> เตรียมเอกสารและยื่นต่อหน่วยงานท้องถิ่น'] },
+                    { id: 'phase2', title: 'Phase 2: การก่อสร้าง', duration: '12-24 เดือน', details: ['<strong>การเตรียมพื้นที่:</strong> ปรับพื้นที่, วางผัง', '<strong>งานโครงสร้าง:</strong> ฐานราก, เสา, คาน, พื้น', '<strong>งานสถาปัตยกรรม:</strong> ก่อผนัง, หลังคา, ติดตั้งประตูหน้าต่าง', '<strong>งานระบบ (MEP):</strong> ไฟฟ้า, ประปา, สุขาภิบาล, แอร์', '<strong>งานตกแต่งภายในและภายนอก:</strong> ปูพื้น, ทาสี, ติดตั้งเฟอร์นิเจอร์', '<strong>งานภูมิทัศน์:</strong> จัดสวน, สระว่ายน้ำ, รั้ว'] },
+                    { id: 'phase3', title: 'Phase 3: ส่งมอบและโอนกรรมสิทธิ์', duration: '1-3 เดือน', details: ['<strong>การตรวจสอบคุณภาพงาน (QC):</strong> เก็บรายละเอียดและแก้ไข defect', '<strong>การขอใบรับรองการก่อสร้าง (อ.6):</strong> จากหน่วยงานท้องถิ่น', '<strong>การขอทะเบียนบ้านและติดตั้งมิเตอร์:</strong> น้ำ, ไฟฟ้า', '<strong>การตรวจรับและส่งมอบ:</strong> ให้กับลูกค้า', '<strong>การดำเนินการโอนกรรมสิทธิ์:</strong> ที่สำนักงานที่ดิน'] }
+                ],
+                zh: [
+                    { id: 'phase1', title: '第一阶段: 设计与审批', duration: '3-6个月', details: ['<strong>土地选择:</strong> 核实潜力和地契', '<strong>设计:</strong> 与建筑师和工程师合作（草图、施工图）', '<strong>环境影响评估(EIA):</strong> 适用于大型项目', '<strong>申请建筑许可:</strong> 准备文件并提交给地方当局'] },
+                    { id: 'phase2', title: '第二阶段: 施工', duration: '12-24个月', details: ['<strong>场地准备:</strong> 土地清理、布局规划', '<strong>结构工程:</strong> 地基、柱、梁、楼板', '<strong>建筑工程:</strong> 墙体、屋顶、门窗安装', '<strong>机电(MEP)系统:</strong> 电气、管道、卫生、空调', '<strong>室内外装修:</strong> 地板、油漆、家具安装', '<strong>景观设计:</strong> 花园、游泳池、围栏'] },
+                    { id: 'phase3', title: '第三阶段: 交付与所有权转让', duration: '1-3个月', details: ['<strong>质量控制(QC):</strong> 处理缺陷和收尾工作', '<strong>建筑证书(Or.6):</strong> 从地方当局获取', '<strong>房屋登记与水电表安装:</strong> 水、电', '<strong>验收与交付:</strong> 给客户', '<strong>地契转让:</strong> 在土地局办理'] }
+                ]
+            };
+            
+            const legalData = {
+                en: [
+                    { title: '1. Condominium Purchase (Freehold)', content: 'This is the easiest and most straightforward method. Foreigners can own a condominium unit 100% in their name, provided that the total area owned by foreigners does not exceed 49% of the total saleable area of the building. The funds for the purchase must be transferred from abroad with clear evidence.' },
+                    { title: '2. Long-term Lease (Leasehold)', content: 'Foreigners can lease land or land with a building for up to 30 years, with the possibility of renewal (subject to agreement). This method grants rights to use the land without direct ownership. It is suitable for houses and villas.' },
+                    { title: '3. Setting up a Thai Company', content: 'Foreigners can establish a Thai limited company to purchase land. However, the company must have at least 51% Thai shareholding. This method is legally complex and must be structured carefully. Consulting with an expert lawyer is crucial to ensure the company structure is correct and transparent.' }
+                ],
+                th: [
+                    { title: '1. การซื้อคอนโดมิเนียม (Freehold)', content: 'เป็นวิธีที่ง่ายและตรงไปตรงมาที่สุด ชาวต่างชาติสามารถถือกรรมสิทธิ์ในห้องชุดได้ 100% แต่ต้องเป็นไปตามเงื่อนไขคือ สัดส่วนพื้นที่ที่ชาวต่างชาติถือครองรวมกันต้องไม่เกิน 49% ของพื้นที่ขายทั้งหมดในอาคารนั้นๆ เงินที่ใช้ซื้อต้องโอนมาจากต่างประเทศและมีหลักฐานชัดเจน' },
+                    { title: '2. การเช่าระยะยาว (Leasehold)', content: 'ชาวต่างชาติสามารถทำสัญญาเช่าที่ดินหรือที่ดินพร้อมสิ่งปลูกสร้างได้สูงสุด 30 ปี และสามารถต่อสัญญาได้อีก (ขึ้นอยู่กับการตกลง) วิธีนี้เป็นการใช้สิทธิ์ในที่ดินโดยไม่ต้องเป็นเจ้าของกรรมสิทธิ์โดยตรง เหมาะสำหรับบ้านและวิลล่า' },
+                    { title: '3. การจัดตั้งบริษัทไทย', content: 'ชาวต่างชาติสามารถจัดตั้งบริษัทจำกัดในประเทศไทยเพื่อซื้อที่ดินได้ แต่บริษัทนั้นจะต้องมีผู้ถือหุ้นเป็นคนไทยอย่างน้อย 51% วิธีนี้มีความซับซ้อนทางกฎหมายและต้องดำเนินการอย่างรัดกุม ควรปรึกษาทนายความผู้เชี่ยวชาญเพื่อให้แน่ใจว่าโครงสร้างบริษัทถูกต้องและโปร่งใส' }
+                ],
+                zh: [
+                    { title: '1. 购买公寓 (永久产权)', content: '这是最简单直接的方法。外国人可以以自己的名义100%拥有公寓单位，但前提是外国人拥有的总面积不得超过该建筑总可售面积的49%。购买资金必须从国外转入并有明确证明。' },
+                    { title: '2. 长期租赁 (租赁权)', content: '外国人可以租赁土地或带建筑的土地长达30年，并可续约（视协议而定）。此方法授予土地使用权而无需直接拥有所有权。适用于别墅和房屋。' },
+                    { title: '3. 成立泰国公司', content: '外国人可以成立泰国有限公司来购买土地。但是，该公司必须至少有51%的泰籍股份。此方法在法律上很复杂，必须谨慎构建。咨询专业律师以确保公司结构正确透明至关重要。' }
+                ]
+            };
+
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            const swotCards = document.querySelectorAll('.swot-card');
+            const swotDetailsContainer = document.getElementById('swot-details');
+            const timelineNav = document.getElementById('timeline-nav');
+            const timelineDetails = document.getElementById('timeline-details');
+            const accordionContainer = document.getElementById('legal-accordion');
+            
+            let currentLang = localStorage.getItem('lang') || 'th';
+            let activeTimelineId = 'phase1';
+            let activeSwotKey = null;
+
+            let nationalityChart, costChart;
+            
+            function switchTab(targetId) {
+                navButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.target === targetId);
+                });
+                contentSections.forEach(section => {
+                    section.classList.toggle('active', section.id === targetId);
+                });
+            }
+            
+            function switchLanguage(lang) {
+                currentLang = lang;
+                localStorage.setItem('lang', lang);
+
+                langButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
+                
+                document.documentElement.lang = lang;
+                
+                document.querySelectorAll('[data-translate-key]').forEach(el => {
+                    const key = el.dataset.translateKey;
+                    if (translations[lang][key]) {
+                        el.innerHTML = translations[lang][key];
+                    }
+                });
+
+                renderTimelineNav();
+                updateTimelineDetails(activeTimelineId);
+                if(activeSwotKey) updateSwotDetails(activeSwotKey);
+                renderLegalAccordion();
+                renderCharts();
+            }
+
+            function renderCharts() {
+                const lang = currentLang;
+                const nationalityChartData = {
+                    labels: translations[lang].nationality_chart_labels,
+                    datasets: [{
+                        label: translations[lang].nationality_chart_label,
+                        data: [35, 15, 20, 10, 10, 10],
+                        backgroundColor: ['#E07A5F', '#3D405B', '#81B29A', '#F2CC8F', '#C08497', '#d1d5db'],
+                        borderWidth: 1
+                    }]
+                };
+
+                const costChartData = {
+                    labels: translations[lang].cost_chart_labels,
+                    datasets: [{
+                        label: translations[lang].cost_chart_label,
+                        data: [30, 45, 7, 5, 5, 8],
+                        backgroundColor: ['#81B29A', '#3D405B', '#F2CC8F', '#E07A5F', '#C08497', '#d1d5db'],
+                    }]
+                };
+
+                if (nationalityChart) nationalityChart.destroy();
+                nationalityChart = new Chart(document.getElementById('nationalityChart').getContext('2d'), {
+                    type: 'doughnut',
+                    data: nationalityChartData,
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            title: { display: true, text: translations[lang].nationality_chart_title }
+                        }
+                    }
+                });
+
+                if (costChart) costChart.destroy();
+                costChart = new Chart(document.getElementById('costChart').getContext('2d'), {
+                    type: 'bar',
+                    data: costChartData,
+                    options: {
+                        responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+                        plugins: { legend: { display: false } },
+                        scales: { x: { beginAtZero: true, ticks: { callback: value => value + '%' } } }
+                    }
+                });
+            }
+
+            function updateSwotDetails(swotKey) {
+                activeSwotKey = swotKey;
+                const data = swotData[currentLang][swotKey];
+                swotDetailsContainer.innerHTML = `
+                    <h3 class="text-2xl font-bold mb-4" style="color: ${data.color};">${data.title}</h3>
+                    <ul class="list-disc pl-6 space-y-2">
+                        ${data.points.map(point => `<li class="text-gray-700">${point}</li>`).join('')}
+                    </ul>
+                `;
+            }
+
+            function renderTimelineNav() {
+                timelineNav.innerHTML = '';
+                timelineData[currentLang].forEach((item) => {
+                    const navItem = document.createElement('div');
+                    navItem.className = 'timeline-item cursor-pointer';
+                    navItem.dataset.id = item.id;
+                    navItem.innerHTML = `
+                        <div class="timeline-dot"></div>
+                        <div class="font-bold text-lg">${item.title}</div>
+                        <div class="text-sm text-gray-500">${item.duration}</div>
+                    `;
+                    timelineNav.appendChild(navItem);
+                });
+                
+                document.querySelectorAll('.timeline-item').forEach(nav => {
+                    nav.classList.toggle('active', nav.dataset.id === activeTimelineId);
+                });
+            }
+
+            function updateTimelineDetails(id) {
+                activeTimelineId = id;
+                document.querySelectorAll('.timeline-item').forEach(nav => {
+                    nav.classList.toggle('active', nav.dataset.id === id);
+                });
+                
+                const data = timelineData[currentLang].find(item => item.id === id);
+                timelineDetails.innerHTML = `
+                    <h3 class="text-2xl font-bold mb-4 text-[#C08497]">${data.title}</h3>
+                    <p class="text-gray-600 mb-4"><strong>${translations[currentLang].duration || 'Duration'}:</strong> ${data.duration}</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        ${data.details.map(point => `<li class="text-gray-700">${point}</li>`).join('')}
+                    </ul>
+                `;
+            }
+
+            function renderLegalAccordion() {
+                accordionContainer.innerHTML = '';
+                 legalData[currentLang].forEach((item) => {
+                    const accordionItem = document.createElement('div');
+                    accordionItem.className = 'border-b';
+                    accordionItem.innerHTML = `
+                        <div class="accordion-header flex justify-between items-center p-4">
+                            <h4 class="font-semibold">${item.title}</h4>
+                            <span class="transform transition-transform duration-300">&#9662;</span>
+                        </div>
+                        <div class="accordion-content px-4 pb-4">
+                            <p class="text-gray-600">${item.content}</p>
+                        </div>
+                    `;
+                    accordionContainer.appendChild(accordionItem);
+                });
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => switchTab(button.dataset.target));
+            });
+
+            swotCards.forEach(card => {
+                card.addEventListener('click', () => updateSwotDetails(card.dataset.swot));
+            });
+
+            timelineNav.addEventListener('click', (e) => {
+                const targetItem = e.target.closest('.timeline-item');
+                if (targetItem) updateTimelineDetails(targetItem.dataset.id);
+            });
+
+            accordionContainer.addEventListener('click', (e) => {
+                const header = e.target.closest('.accordion-header');
+                if (!header) return;
+
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('span');
+                const isOpening = !content.style.maxHeight;
+
+                document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                document.querySelectorAll('.accordion-header span').forEach(i => i.style.transform = 'rotate(0deg)');
+
+                if (isOpening) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+
+            langButtons.forEach(button => {
+                button.addEventListener('click', () => switchLanguage(button.dataset.lang));
+            });
+
+            switchTab('market');
+            switchLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>
+
